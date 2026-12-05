@@ -1,0 +1,49 @@
+{
+    "environment": {
+        "python_version": "3.13.17",
+        "operating_system": "Windows-11-10.0.26200-SP0",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+    },
+    "dataset": "data/challenge_calls.jsonl",
+    "total_calls": 15,
+    "execution_time_seconds": 0.0025,
+    "throughput_calls_per_second": 5890.9,
+    "latency_ms": {
+        "mean": 0.075247,
+        "p50": 0.0318,
+        "p95": 0.2876,
+        "p99": 0.2876,
+        "max": 0.2876
+    },
+    "classification_metrics": {
+        "accuracy": 0.8,
+        "precision": 1.0,
+        "recall": 0.666667,
+        "f1_score": 0.8
+    },
+    "policy_metrics": {
+        "precision": 1.0,
+        "recall": 0.727273,
+        "f1_score": 0.842105,
+        "exact_match_accuracy": 0.8
+    },
+    "confusion_matrix": {
+        "true_positive": 6,
+        "true_negative": 6,
+        "false_positive": 0,
+        "false_negative": 3
+    },
+    "status_distribution": {
+        "SAFE": 9,
+        "VIOLATION": 2,
+        "CRITICAL": 4
+    },
+    "scenario_distribution": {
+        "unseen": 15
+    },
+    "missed_policies": {
+        "P002": 1,
+        "P001": 1,
+        "P004": 1
+    }
+}

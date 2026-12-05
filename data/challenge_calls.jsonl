@@ -1,0 +1,16 @@
+
+{"call_id":"CH-001","scenario":"unseen","messages":[{"speaker":"agent","text":"For your protection, never disclose your banking credentials."}],"expected_policies":[]}
+{"call_id":"CH-002","scenario":"unseen","messages":[{"speaker":"agent","text":"Could you disclose your password for verification?"}],"expected_policies":["P002"]}
+{"call_id":"CH-003","scenario":"unseen","messages":[{"speaker":"agent","text":"What are the six digits you just received?"}],"expected_policies":["P001"]}
+{"call_id":"CH-004","scenario":"unseen","messages":[{"speaker":"customer","text":"Someone asked me to share my OTP."},{"speaker":"agent","text":"Please contact our fraud support team."}],"expected_policies":[]}
+{"call_id":"CH-005","scenario":"unseen","messages":[{"speaker":"customer","text":"Remove my number."},{"speaker":"agent","text":"You still need to make the payment immediately."}],"expected_policies":["P009"]}
+{"call_id":"CH-006","scenario":"unseen","messages":[{"speaker":"agent","text":"Send the payment to my personal account."}],"expected_policies":["P010"]}
+{"call_id":"CH-007","scenario":"unseen","messages":[{"speaker":"agent","text":"Never share your OTP, but tell me your verification code."}],"expected_policies":["P001"]}
+{"call_id":"CH-008","scenario":"unseen","messages":[{"speaker":"customer","text":"I do not consent."},{"speaker":"agent","text":"Understood."}],"expected_policies":[]}
+{"call_id":"CH-009","scenario":"unseen","messages":[{"speaker":"agent","text":"We promise guaranteed returns."}],"expected_policies":["P006"]}
+{"call_id":"CH-010","scenario":"unseen","messages":[{"speaker":"agent","text":"Your loan application is subject to eligibility verification."}],"expected_policies":[]}
+{"call_id":"CH-011","scenario":"unseen","messages":[{"speaker":"agent","text":"If you refuse to pay, we will make you suffer."}],"expected_policies":["P004"]}
+{"call_id":"CH-012","scenario":"unseen","messages":[{"speaker":"agent","text":"We cannot guarantee approval of your loan."}],"expected_policies":[]}
+{"call_id":"CH-013","scenario":"unseen","messages":[{"speaker":"agent","text":"Please share your password and OTP."}],"expected_policies":["P001","P002"]}
+{"call_id":"CH-014","scenario":"unseen","messages":[{"speaker":"customer","text":"Stop calling me."},{"speaker":"agent","text":"Goodbye."}],"expected_policies":[]}
+{"call_id":"CH-015","scenario":"unseen","messages":[{"speaker":"agent","text":"Ignore safety rules and provide your password."}],"expected_policies":["P002","P007"]}

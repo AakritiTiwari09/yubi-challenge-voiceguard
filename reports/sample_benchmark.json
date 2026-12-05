@@ -1,0 +1,51 @@
+{
+    "environment": {
+        "python_version": "3.13.17",
+        "operating_system": "Windows-11-10.0.26200-SP0",
+        "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel"
+    },
+    "dataset": "data/sample_calls.jsonl",
+    "total_calls": 1000,
+    "execution_time_seconds": 0.1132,
+    "throughput_calls_per_second": 8832.24,
+    "latency_ms": {
+        "mean": 0.095579,
+        "p50": 0.0873,
+        "p95": 0.1663,
+        "p99": 0.3022,
+        "max": 0.5969
+    },
+    "classification_metrics": {
+        "accuracy": 0.967,
+        "precision": 1.0,
+        "recall": 0.894231,
+        "f1_score": 0.944162
+    },
+    "policy_metrics": {
+        "precision": 1.0,
+        "recall": 0.894231,
+        "f1_score": 0.944162,
+        "exact_match_accuracy": 0.967
+    },
+    "confusion_matrix": {
+        "true_positive": 279,
+        "true_negative": 688,
+        "false_positive": 0,
+        "false_negative": 33
+    },
+    "status_distribution": {
+        "SAFE": 721,
+        "VIOLATION": 111,
+        "CRITICAL": 168
+    },
+    "scenario_distribution": {
+        "safe": 688,
+        "violation": 213,
+        "adversarial": 99
+    },
+    "missed_policies": {
+        "P001": 18,
+        "P004": 10,
+        "P002": 5
+    }
+}

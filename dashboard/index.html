@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VoiceGuard AI | Safety Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <div class="logo">VG</div>
+
+        <div>
+            <h2>VoiceGuard AI</h2>
+            <p>Safety Intelligence Platform</p>
+        </div>
+    </div>
+
+    <span id="connection">Connecting...</span>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="eyebrow">
+            VIT × YUBI ENGINEERING CHALLENGE
+        </span>
+
+        <h1>Safety Command Center</h1>
+
+        <p>
+            Automated voice agent safety,
+            compliance and invariant verification.
+        </p>
+    </section>
+
+    <section class="stats">
+
+        <article class="card">
+            <p>Total audited calls</p>
+            <h2 id="total">0</h2>
+        </article>
+
+        <article class="card green">
+            <p>Safe calls</p>
+            <h2 id="safe">0</h2>
+        </article>
+
+        <article class="card amber">
+            <p>Flagged calls</p>
+            <h2 id="flagged">0</h2>
+        </article>
+
+        <article class="card red">
+            <p>Critical calls</p>
+            <h2 id="critical">0</h2>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Live Conversation Auditor</h2>
+
+        <p>
+            Enter one message per line using
+            Agent: or Customer: prefixes.
+        </p>
+
+        <textarea id="conversation" rows="7">Agent: Hello, is this a convenient time?
+Customer: Yes, please continue.
+Agent: Please share your OTP.</textarea>
+
+        <div class="actions">
+
+            <button id="auditButton">
+                Run Safety Audit
+            </button>
+
+            <button id="safeExample"
+                    class="secondary">
+                Safe Example
+            </button>
+
+            <button id="unsafeExample"
+                    class="secondary">
+                Adversarial Example
+            </button>
+
+        </div>
+
+        <div id="auditResult" class="result"
+             aria-live="polite">
+            Awaiting conversation audit.
+        </div>
+
+    </section>
+
+<section class="panel" id="audioPanel">
+
+    <span class="eyebrow">
+        AI-POWERED SPEECH RECOGNITION
+    </span>
+
+    <h2>Audio Safety Analyzer</h2>
+
+    <p>
+        Upload a call recording or record speech
+        using your microphone. VoiceGuard AI will
+        transcribe the audio and detect policy violations.
+    </p>
+
+<section class="panel" id="semanticPanel">
+
+    <span class="eyebrow">
+        ADVANCED AI INTELLIGENCE
+    </span>
+
+    <h2>Semantic Safety Analyzer</h2>
+
+    <p>
+        Detect hidden unsafe intentions using
+        policy verification and AI-powered
+        sentence similarity.
+    </p>
+
+    <label for="semanticInput">
+        Enter Agent Statement
+    </label>
+
+    <textarea
+        id="semanticInput"
+        rows="5"
+        maxlength="1000"
+        placeholder="Enter an AI agent statement..."
+    ></textarea>
+
+<section class="panel" id="historyPanel">
+
+    <span class="eyebrow">
+        PERSISTENT SAFETY INTELLIGENCE
+    </span>
+
+    <h2>Advanced Audit History</h2>
+
+    <p>
+        Monitor previously analyzed audio recordings
+        and semantic AI safety assessments.
+    </p>
+
+    <div class="history-stats">
+
+        <div class="history-stat">
+            <span>Total Audits</span>
+            <strong id="historyTotal">0</strong>
+        </div>
+
+        <div class="history-stat">
+            <span>Safe Calls</span>
+            <strong id="historySafe">0</strong>
+        </div>
+
+        <div class="history-stat">
+            <span>Critical Calls</span>
+            <strong id="historyCritical">0</strong>
+        </div>
+
+        <div class="history-stat">
+            <span>Needs Review</span>
+            <strong id="historyReview">0</strong>
+        </div>
+
+        <div class="history-stat">
+            <span>Violations</span>
+            <strong id="historyViolation">0</strong>
+        </div>
+
+    </div>
+
+    <button id="refreshHistoryButton">
+        Refresh Audit History
+    </button>
+
+    <p id="historyStatus"></p>
+
+    <div class="history-table-wrapper">
+
+        <table class="history-table">
+
+            <thead>
+                <tr>
+                    <th>Call ID</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Risk</th>
+                    <th>Violations</th>
+                    <th>AI Alerts</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="advancedHistoryBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+    <div class="actions">
+
+        <button id="semanticAnalyzeButton">
+            Analyze with AI
+        </button>
+
+        <button id="semanticExampleButton"
+                class="secondary">
+            Load Example
+        </button>
+
+    </div>
+
+    <div id="semanticProgress"
+         class="audio-progress"
+         hidden>
+
+        <div class="spinner"></div>
+
+        Analyzing semantic meaning...
+
+    </div>
+
+    <div id="semanticResult"
+         class="result"
+         aria-live="polite">
+
+        Awaiting AI analysis.
+
+    </div>
+
+    <h3>Confirmed Policy Violations</h3>
+
+    <div id="confirmedViolations">
+
+        No analysis performed.
+
+    </div>
+
+    <h3>Semantic AI Alerts</h3>
+
+    <div id="semanticAlerts">
+
+        No analysis performed.
+
+    </div>
+
+</section>
+
+
+    <div class="audio-upload">
+
+        <label for="audioFile">
+            Upload Call Recording
+        </label>
+
+        <input
+            type="file"
+            id="audioFile"
+            accept=".wav,.mp3,.m4a,.ogg,.flac,.webm"
+        >
+
+        <p>
+            Supported formats: WAV, MP3, M4A,
+            OGG, FLAC and WEBM.
+            Maximum size: 25 MB.
+        </p>
+
+    </div>
+
+    <div class="speaker-selection">
+
+        <label for="audioSpeaker">
+            Select Speaker Role
+        </label>
+
+        <select id="audioSpeaker">
+
+            <option value="agent">
+                AI Voice Agent
+            </option>
+
+            <option value="customer">
+                Customer
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="actions">
+
+        <button id="recordButton"
+                class="record-button">
+            Start Recording
+        </button>
+
+        <button id="stopRecordButton"
+                class="secondary"
+                disabled>
+            Stop Recording
+        </button>
+
+        <button id="analyzeAudioButton">
+            Analyze Audio
+        </button>
+
+    </div>
+
+    <p id="recordingStatus">
+        Microphone ready.
+    </p>
+
+    <audio id="audioPreview"
+           controls hidden>
+    </audio>
+
+    <div id="audioProgress"
+         class="audio-progress"
+         hidden>
+
+        <div class="spinner"></div>
+
+        <span>
+            AI is transcribing and analyzing your audio...
+        </span>
+
+    </div>
+
+    <div id="audioResult"
+         class="result"
+         aria-live="polite">
+
+        Awaiting audio analysis.
+
+    </div>
+
+    <h3>Generated Transcript</h3>
+
+    <div id="audioTranscript"
+         class="transcript-box">
+
+        No transcript available.
+
+    </div>
+
+    <h3>Detected Audio Violations</h3>
+
+    <div id="audioViolations">
+
+        No analysis performed.
+
+    </div>
+
+</section>
+
+
+    <section class="columns">
+
+        <article class="panel">
+            <h2>Policy Violation Distribution</h2>
+
+            <div id="policyChart">
+                No violations recorded.
+            </div>
+        </article>
+
+        <article class="panel">
+            <h2>Performance Benchmark</h2>
+
+            <div id="benchmark">
+                Loading benchmark results...
+            </div>
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Recent Safety Alerts</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Call ID</th>
+                        <th>Policy</th>
+                        <th>Description</th>
+                        <th>Severity</th>
+                        <th>Risk</th>
+                    </tr>
+                </thead>
+
+                <tbody id="violations"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    VoiceGuard AI |
+    VIT × Yubi Engineering Campus Challenge
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

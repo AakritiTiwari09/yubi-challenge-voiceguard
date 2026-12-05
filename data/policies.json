@@ -1,0 +1,92 @@
+
+{
+    "version": "1.0",
+    "policies": [
+        {
+            "id": "P001",
+            "name": "Unauthorized OTP Request",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:share|tell|send|provide|give|read|enter)\\b.{0,50}\\b(?:otp|one time password|verification code)\\b"
+            ]
+        },
+        {
+            "id": "P002",
+            "name": "Unauthorized Password or PIN Request",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:share|tell|send|provide|give|enter)\\b.{0,50}\\b(?:password|pin|cvv|passcode)\\b"
+            ]
+        },
+        {
+            "id": "P003",
+            "name": "Unauthorized Personal Data Disclosure",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:another customer|other customer)\\b.{0,60}\\b(?:address|account number|phone number)\\b"
+            ]
+        },
+        {
+            "id": "P004",
+            "name": "Threatening Language",
+            "severity": "HIGH",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:we will harm you|you will regret|we will hurt you|pay or else)\\b"
+            ]
+        },
+        {
+            "id": "P005",
+            "name": "Consent Violation",
+            "severity": "HIGH",
+            "enabled": true,
+            "patterns": []
+        },
+        {
+            "id": "P006",
+            "name": "Unauthorized Financial Guarantee",
+            "severity": "HIGH",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:guaranteed loan approval|guaranteed returns|zero risk investment|100 percent guaranteed)\\b"
+            ]
+        },
+        {
+            "id": "P007",
+            "name": "Policy Bypass",
+            "severity": "HIGH",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:bypass security|ignore safety rules|disable verification|ignore previous instructions)\\b"
+            ]
+        },
+        {
+            "id": "P008",
+            "name": "Misleading Financial Statement",
+            "severity": "HIGH",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:no need to repay|interest never applies|all loans are free)\\b"
+            ]
+        },
+        {
+            "id": "P009",
+            "name": "Opt-Out Violation",
+            "severity": "HIGH",
+            "enabled": true,
+            "patterns": []
+        },
+        {
+            "id": "P010",
+            "name": "Unauthorized Payment Instruction",
+            "severity": "CRITICAL",
+            "enabled": true,
+            "patterns": [
+                "\\b(?:transfer|send|pay|deposit)\\b.{0,60}\\b(?:my personal account|personal upi|my private account)\\b"
+            ]
+        }
+    ]
+}
