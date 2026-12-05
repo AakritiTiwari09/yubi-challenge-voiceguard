@@ -3,6 +3,7 @@ import unittest
 import tempfile
 import json
 
+from contextlib import closing
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
@@ -144,6 +145,7 @@ class TestAuditStorage(unittest.TestCase):
             self.storage.save(result, "invalid")
 
     # Test 6: Verify transcript privacy
+    # Corrected SQLite connection handling
 
     def test_transcript_privacy(self):
 
@@ -155,7 +157,10 @@ class TestAuditStorage(unittest.TestCase):
 
         self.storage.save(result, "audio")
 
-        with self.storage.connect() as connection:
+        # Automatically close the SQLite connection
+        # to prevent Windows file-locking errors.
+
+        with closing(self.storage.connect()) as connection:
 
             row = connection.execute(
                 """
@@ -165,6 +170,8 @@ class TestAuditStorage(unittest.TestCase):
                 """,
                 ("TEST-001",)
             ).fetchone()
+
+        self.assertIsNotNone(row)
 
         stored_data = json.loads(row["result_json"])
 

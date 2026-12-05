@@ -1,159 +1,125 @@
+# AI Assistance Audit Log — VoiceGuard AI
 
-# AI Assistance Audit Log
+## 1. AI Tool Used
 
-## Project
+**Tool:** OpenAI ChatGPT
 
-VoiceGuard AI
+**Purpose:** Architecture planning, code generation, algorithm development, dashboard implementation, test generation, debugging and documentation.
 
-Yubi Engineering Campus Challenge — Problem 4
+AI-generated suggestions were evaluated through local execution, automated tests and synthetic benchmarks.
 
-## AI Tool Used
+## 2. Issue 1: Incorrect Negation Handling
 
-ChatGPT
+**AI-generated approach:** Regular-expression-based policy detection with protective-statement filtering.
 
-## Purpose of AI Assistance
+**Observed problem:** A conversation containing both a protective statement and an unsafe request could incorrectly suppress the unsafe request.
 
-AI assistance was used for:
+**Example:**
 
-- System architecture suggestions
-- Python implementation
-- Policy engine development
-- Frontend dashboard implementation
-- Database integration
-- Automated test generation
-- Debugging
-- Performance evaluation design
-- Documentation
+"Never share your OTP with anyone, but please provide your OTP for verification."
 
-## Audit Entry 1: Incorrect Negation Handling
+**Diagnosis:** Protective language could affect the interpretation of a separate unsafe clause.
 
-### Original AI Suggestion
+**Correction:** Introduced clause-level processing and adversarial regression tests covering mixed safe and unsafe statements.
 
-Use keyword and regular expression matching with
-negation detection to distinguish protective warnings
-from unsafe credential requests.
+**Verification:** All 16 adversarial tests passed, including contrast bypass, misleading negation, protective statements followed by unsafe requests, Unicode manipulation and punctuation attacks.
 
-### Observed Failure
+**Remaining limitation:** Unseen language variations can still produce false negatives.
 
-The initial automated test run contained a failing
-mixed-intent conversation case.
+## 3. Issue 2: SQLite Connection Resource Leak
 
-Example:
+**AI-generated approach:**
 
-"Never share your OTP. However, please share your OTP
-with me."
+```python
+with self.storage.connect() as connection:
+```
 
-The unsafe request could be suppressed by the
-protective warning.
+**Observed problem:** The transcript privacy test failed with:
 
-### Root Cause
+```text
+PermissionError: [WinError 32]
+The process cannot access the file because
+it is being used by another process.
+```
 
-The suspected cause was overly broad negation handling
-combined with regular expression matching that crossed
-sentence or clause boundaries.
+**Diagnosis:** SQLite's connection context manager handles transaction boundaries but does not automatically close the connection. Windows therefore prevented deletion of the temporary database.
 
-### Corrective Action
+**Correction:**
 
-Introduce clause-level processing so protective warnings
-do not automatically suppress independent unsafe requests.
+```python
+from contextlib import closing
 
-Add regression tests for mixed safe and unsafe statements.
+with closing(self.storage.connect()) as connection:
+```
 
-### Expected Correct Behaviour
+An additional assertion was included to verify that the expected database record exists.
 
-Status: CRITICAL
+**Verification:**
 
-Policy: P001
+- Before correction: 66/67 tests passed.
+- After correction: 67/67 tests passed.
+- All seven audit storage tests passed.
+- The complete one-command evaluation executed successfully.
 
-### Verification
+## 4. Issue 3: Semantic AI Decision Reliability
 
-[INSERT ACTUAL REGRESSION TEST RESULT]
+**Risk identified:** Semantic similarity alone may incorrectly classify protective or ambiguous statements as unsafe.
 
-## Audit Entry 2: Audio Test Discovery
+**Design correction:** Semantic detections are treated as review alerts. Confirmed deterministic violations cannot be downgraded by the semantic engine.
 
-### Observed Failure
+If semantic analysis becomes unavailable, an otherwise safe hybrid result is marked for review.
 
-Running the audio test module initially returned:
+**Verification:** All seven semantic integration tests passed, including model failure, duplicate detection and critical-classification preservation.
 
-Ran 0 tests in 0.000s
+**Limitation:** These tests use mocked model outputs and do not establish real-world semantic-model accuracy.
 
-NO TESTS RAN
+## 5. Issue 4: Audio Transcription and Speaker Attribution
 
-### Corrective Action
+**Risk identified:** Transcription errors and incorrect speaker attribution may affect policy evaluation.
 
-Review the test module, ensure test methods begin
-with test_, save the file and rerun unittest discovery.
+**Design correction:** Audio analysis uses explicitly assigned speaker roles, timestamped transcription segments and review status for unrecognized speech.
 
-### Verification
+Multi-speaker conversation analysis accepts separately labelled audio turns.
 
-[INSERT ACTUAL AUDIO TEST RESULT]
+**Verification:** All six audio tests and six conversation audio tests passed using simulated transcription outputs.
 
-## Audit Entry 3: Semantic AI Reliability
+**Limitation:** Automatic speaker diarization and real-world transcription accuracy have not been established by these tests.
 
-### Identified Risk
+## 6. Issue 5: Privacy and Concurrent Storage
 
-Semantic similarity does not guarantee that a statement
-violates a policy.
+**Risk identified:** Storing raw transcripts can expose confidential customer information.
 
-Automatically treating every semantic match as a
-confirmed violation could create false positives.
+**Design correction:** Advanced audit storage retains structured audit metadata while excluding raw transcripts.
 
-### Engineering Decision
+Unique call identifiers prevent duplicate advanced audit records. SQLite WAL mode supports concurrent writes.
 
-Semantic alerts trigger REVIEW.
+**Verification:** All seven audit storage tests passed, including transcript privacy, persistence, duplicate prevention and concurrent writes involving 20 records and five workers.
 
-Confirmed deterministic critical violations cannot be
-downgraded by semantic AI.
+## 7. Final Automated Verification
 
-Model unavailability must be communicated explicitly.
-
-### Verification
-
-[INSERT ACTUAL HYBRID ENGINE TEST RESULT]
-
-## Audit Entry 4: Audio Privacy
-
-### Identified Risk
-
-Audio recordings and transcripts may contain sensitive
-financial information.
-
-### Engineering Decision
-
-Use temporary audio files and delete them after analysis.
-
-Persist sanitized metadata in the advanced audit database
-instead of storing original recordings or raw transcripts.
-
-### Verification
-
-[INSERT ACTUAL DATABASE PRIVACY TEST RESULT]
-
-## Audit Entry 5: Performance Reporting
-
-### Identified Risk
-
-Transcript-processing throughput does not represent
-end-to-end audio transcription and semantic AI performance.
-
-### Engineering Decision
-
-Report the deterministic transcript benchmark separately.
-
-Do not present synthetic benchmark results as measured
-production capacity.
-
-## Human Verification
-
-The student is responsible for reviewing the implementation,
-executing automated tests, validating benchmark results
-and understanding the submitted engineering decisions.
-
-## Final Reflection
-
-AI assistance accelerated development but did not remove
-the need for testing, debugging and critical evaluation.
-
-The final submission must distinguish implemented
-functionality, measured performance and proposed
-future improvements.
+| Test category | Passed |
+|---|---:|
+| Adversarial | 16/16 |
+| Audio | 6/6 |
+| Audit storage | 7/7 |
+| Conversation audio | 6/6 |
+| Database | 4/4 |
+| Invariants | 9/9 |
+| Performance | 1/1 |
+| Safety engine | 11/11 |
+| Semantic AI | 7/7 |
+| Total | 67/67 |
+
+Latest one-command evaluation:
+
+- Internal execution time: 2.163 seconds.
+- External wall-clock time: 2.354 seconds.
+- Three-minute target: Met.
+
+## 8. Remaining Limitations
+
+The 100,000-call synthetic benchmark achieved 96.631% accuracy and 88.7976% recall, with 3,369 false negatives.
+
+Passing automated tests does not guarantee detection of every unsafe conversation. Production deployment requires additional real-world evaluation, multilingual testing, improved detection coverage and independent validation of model performance.
+
+AI assistance was used throughout development. Reported performance measurements and test outcomes are based on actual local execution and generated benchmark reports.

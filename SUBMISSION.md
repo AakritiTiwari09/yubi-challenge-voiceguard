@@ -1,154 +1,117 @@
+# VoiceGuard AI — Yubi Engineering Campus Challenge
 
-# VoiceGuard AI — Engineering Submission
-
-**Student:** Aakriti Tiwari
-
-**Registration Number:** 23BCT0168
-
-**Institution:** VIT Vellore
-
-**Problem ID:** 4
-
+**Student Name:** Aakriti Tiwari  
+**Registration Number:** 23BCT0168  
+**Institution:** Vellore Institute of Technology, Vellore  
+**Problem ID:** 4  
 **Problem Title:** AI Voice Agent Safety & Invariant Verification
 
 ## 1. Problem Definition
 
-Autonomous financial voice agents must follow strict
-security, consent and communication policies while
-handling large call volumes. Manual auditing is
-inefficient at 100,000 daily calls.
+Autonomous voice agents handle thousands of customer interactions daily. Unsafe behaviour, including OTP requests, threats, unauthorized payments and consent violations, can cause financial losses and privacy breaches.
 
-VoiceGuard AI establishes an automated safety
-verification framework that detects configured policy
-violations, identifies uncertain behaviour and supports
-human review.
+VoiceGuard AI provides an automated safety auditing framework designed to evaluate voice-agent conversations at a target scale of 100,000 calls per day.
 
-## 2. Solution Approach
+## 2. Solution Approach and Trade-offs
 
-The framework combines deterministic policy verification
-with conversation-level state tracking. Text normalization
-and contextual checks improve resistance to adversarial
-phrasing.
+The system combines deterministic policy verification with optional semantic AI and speech recognition.
 
-Optional speech recognition converts recordings into
-text. A separate hybrid semantic analyzer uses sentence
-embeddings to identify potentially unsafe paraphrases.
+- Rule-based detection evaluates ten safety policies.
+- Text normalization handles Unicode, spacing and punctuation variations.
+- Conversation-state tracking identifies consent and opt-out violations.
+- Faster-Whisper supports audio transcription.
+- Sentence Transformers provide semantic alerts for potentially unsafe statements.
+- Uncertain semantic results are marked for human review.
 
-Deterministic rules provide explainability and speed,
-while semantic analysis improves coverage at additional
-computational cost.
+Deterministic rules provide speed and explainability but may miss unfamiliar expressions. Semantic analysis improves potential coverage at additional computational cost.
 
 ## 3. User Interface
 
-A browser-based dashboard provides call statistics,
-policy distribution, risk scores, benchmark metrics,
-live conversation auditing, microphone recording,
-audio upload and semantic analysis.
+A browser-based dashboard provides:
 
-Timestamp-based playback helps reviewers locate
-violations within recordings. SQLite audit history
-supports persistent monitoring.
+- Safety statistics and violation monitoring.
+- Interactive conversation auditing.
+- Audio upload and microphone recording.
+- Timestamp-based audio violation reporting.
+- Semantic AI analysis.
+- Persistent audit history and benchmark visualization.
 
-## 4. Architecture and Mathematical Model
+The dashboard runs locally using Python's HTTP server.
 
-The core pipeline consists of input validation,
-normalization, policy verification, invariant checking,
-risk classification and audit storage.
+## 4. Architecture and Mathematical Logic
 
-For detected violations, the cumulative risk score is:
+The processing pipeline consists of input validation, text normalization, policy evaluation, risk classification and database storage.
 
-R = min(100, sum of violation severity weights)
+Risk scores are calculated using severity weights:
 
-Severity weights are 10, 25, 50 and 100 for low,
-medium, high and critical violations respectively.
+- LOW: 10
+- MEDIUM: 25
+- HIGH: 50
+- CRITICAL: 100
 
-Critical violations override lower-risk classifications.
+The cumulative score is capped at 100. Critical violations override lower-risk classifications.
 
-The optional semantic analyzer compares normalized
-sentence embeddings using cosine similarity. Potential
-semantic violations trigger review rather than
-automatically becoming confirmed violations.
+The optional semantic engine uses cosine similarity between sentence embeddings and policy examples. Semantic alerts require review rather than automatically overriding confirmed rule-based decisions.
 
 ## 5. Invariants, Concurrency and Edge Conditions
 
-Safety invariants include bounded risk scores,
-critical-status preservation, speaker-aware verification,
-customer opt-out enforcement and duplicate audit
-prevention.
+The framework verifies:
 
-Input validation handles malformed conversations,
-empty recordings, unsupported formats and oversized
-uploads.
+- Risk scores remain between 0 and 100.
+- Detected critical violations cannot be classified as safe.
+- Customer statements are distinguished from agent statements.
+- Identical inputs produce deterministic rule-based results.
+- Duplicate violations and advanced audit records are prevented.
+- Conversation state remains isolated between calls.
+- Sensitive transcripts are excluded from advanced audit storage.
+- Empty and invalid inputs are rejected.
 
-SQLite WAL mode supports concurrent readers and
-serialized writes. Parameterized queries and unique
-call identifiers improve storage integrity.
+SQLite WAL mode supports concurrent database operations. Concurrent-write tests verify 20 records using five workers.
 
-Semantic model failures are surfaced as incomplete
-analysis instead of silently confirming safety.
+All 67 automated tests passed, including adversarial, invariant, database, audio integration and semantic integration tests.
 
 ## 6. Empirical Benchmarks
 
-Environment:
+**Environment**
 
-- Operating system: [ACTUAL OS]
-- Python version: [ACTUAL VERSION]
-- Processor: [ACTUAL CPU]
-- RAM: [ACTUAL RAM]
+- OS: Windows 11 Home Single Language, build 10.0.26200
+- Python: 3.13.17
+- Processor: 12th Gen Intel Core i5-12450H
+- RAM: 7.68 GB
+- Automated tests: 67/67 passed
 
-Measured results:
+| Metric | 1,000 calls | 100,000 calls |
+|---|---:|---:|
+| Execution time | 0.1035 s | 13.606 s |
+| Throughput (calls/s) | 9,658.06 | 7,349.71 |
+| Accuracy | 96.70% | 96.631% |
+| Precision | 100% | 100% |
+| Recall | 89.4231% | 88.7976% |
+| F1-score | 94.4162% | 94.0665% |
+| False positives | 0 | 0 |
+| False negatives | 33 | 3,369 |
+| P99 latency | 0.1655 ms | 0.378 ms |
 
-- Automated tests: [PASSED/TOTAL]
-- Benchmark calls: [ACTUAL COUNT]
-- Execution time: [ACTUAL SECONDS]
-- Throughput: [ACTUAL CALLS/SECOND]
-- Accuracy: [ACTUAL ACCURACY]
-- Precision: [ACTUAL PRECISION]
-- Recall: [ACTUAL RECALL]
-- F1-score: [ACTUAL F1]
-- False negatives: [ACTUAL COUNT]
-- P99 latency: [ACTUAL LATENCY]
-- One-command evaluation: [ACTUAL SECONDS]
+The latest one-command evaluation completed in 2.163 seconds internally and 2.354 seconds externally, satisfying the three-minute requirement.
 
-The benchmark measures synthetic transcript processing,
-not complete audio or semantic AI inference.
+These benchmarks use synthetic transcripts and exclude speech-recognition and semantic-model inference costs. Audio and semantic automated tests use mocked model outputs.
 
-## 7. Scalability and Engineering Trade-offs
+## 7. Scalability and Limitations
 
-The required average processing rate for 100,000 daily
-calls is approximately 1.16 calls per second. At ten
-times the workload, the requirement increases to
-11.57 calls per second.
+Processing 100,000 calls daily requires an average throughput of approximately 1.16 calls per second. A tenfold increase requires approximately 11.57 calls per second.
 
-The deterministic engine avoids mandatory model
-inference and external API calls.
+The measured transcript-processing throughput exceeds both average requirements. Production deployment would require distributed workers, message queues, centralized storage and separate model-inference services.
 
-Production scaling could use partitioned processing,
-asynchronous queues, batched embeddings, dedicated
-audio workers and distributed database storage.
+The framework still misses some OTP, password and threatening-language violations. The challenge dataset achieved 80% accuracy with three false negatives. Real-world multilingual accuracy, peak-load performance and automatic speaker diarization remain unverified.
 
-Trade-offs include incomplete rule coverage,
-speech recognition errors, semantic false positives
-and SQLite write contention.
+## 8. AI Assistance Audit
 
-## 8. AI Assistance Audit and Critical Reflection
+ChatGPT assisted with architecture, implementation, testing, debugging and documentation.
 
-AI assistance was used for implementation suggestions,
-debugging, test generation and documentation.
+An initial detection approach incorrectly suppressed unsafe requests appearing alongside protective statements. Clause-level processing and adversarial regression tests addressed the observed cases.
 
-An earlier policy detection implementation incorrectly
-suppressed an unsafe OTP request when the same message
-contained a protective warning.
+AI-generated SQLite test code also left a database connection open, causing Windows file-locking errors. Explicit connection cleanup using `contextlib.closing()` resolved the error.
 
-The suspected cause was broad negation handling and
-pattern matching across sentence boundaries.
+The corrected implementation passed all 67 automated tests and completed the one-command evaluation successfully.
 
-Clause-level processing and regression tests were
-introduced to address the issue. Final verification
-results are recorded in the audit log.
-
-The project demonstrates the importance of validating
-AI-generated code through reproducible tests rather
-than accepting generated logic without verification.
-
-See AI_AUDIT_LOG.md for further details.
+Detailed AI assistance records are available in `AI_AUDIT_LOG.md`.
